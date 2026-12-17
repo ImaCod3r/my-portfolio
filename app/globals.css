@@ -1,26 +1,182 @@
 @import "tailwindcss";
 
+/*
+ * Tema: claro por padrão; escuro se o usuário escolher (data-theme="dark")
+ * ou, no modo automático (sem data-theme), se o aparelho estiver em escuro.
+ * O data-theme é aplicado antes da pintura pelo script em app/layout.tsx.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --background: #f6f6f4;
+  --foreground: #141414;
+  --muted: #74746f;
+  --rule: #e2e2dd;
+  --hover: #ecece8;
+  --danger: #b42318;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #0e0e0e;
+  --foreground: #ececec;
+  --muted: #8b8b86;
+  --rule: #242424;
+  --hover: #181818;
+  --danger: #f97066;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --background: #0e0e0e;
+    --foreground: #ececec;
+    --muted: #8b8b86;
+    --rule: #242424;
+    --hover: #181818;
+    --danger: #f97066;
+  }
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --color-hover: var(--hover);
+  --color-danger: var(--danger);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 2rem;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+::selection {
+  background: var(--foreground);
+  color: var(--background);
+}
+
+@layer components {
+  /* Rótulo entre colchetes: [ sobre ] */
+  .label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.01em;
+    color: var(--muted);
+  }
+
+  /* Link de texto com sublinhado discreto */
+  .link {
+    text-decoration-line: underline;
+    text-decoration-color: var(--rule);
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+    transition: text-decoration-color 150ms;
+  }
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  /* Botão em texto: [ enviar ] */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    transition:
+      background-color 150ms,
+      border-color 150ms,
+      color 150ms;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn:hover {
+    border-color: var(--foreground);
+  }
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .btn-solid {
+    background: var(--foreground);
+    color: var(--background);
+    border-color: var(--foreground);
+  }
+  .btn-solid:hover {
+    opacity: 0.85;
+  }
+  .btn-danger {
+    color: var(--danger);
+  }
+  .btn-danger:hover {
+    border-color: var(--danger);
+  }
+
+  /* Campo de formulário minimalista: só linha inferior */
+  .field {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--rule);
+    padding: 0.5rem 0;
+    outline: none;
+    transition: border-color 150ms;
+  }
+  .field:focus {
+    border-color: var(--foreground);
+  }
+  .field::placeholder {
+    color: var(--muted);
+    opacity: 0.7;
+  }
+
+  /* Linha de lista com hover */
+  .row {
+    display: block;
+    margin-inline: -0.75rem;
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    transition: background-color 150ms;
+  }
+  .row:hover {
+    background: var(--hover);
+  }
+
+  .fade-in {
+    animation: fade-in 600ms ease-out both;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .fade-in {
+    animation: none;
+  }
 }

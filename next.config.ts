@@ -15,6 +15,20 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  images: {
+    // Imagens dos projetos vêm do Storage público do Supabase.
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "*.supabase.co",
+        pathname: "/storage/v1/object/public/**",
+      },
+    ],
+  },
+  async redirects() {
+    // Rota antiga do painel.
+    return [{ source: "/admin/dashboard", destination: "/admin", permanent: true }];
+  },
 };
 
 export default nextConfig;
