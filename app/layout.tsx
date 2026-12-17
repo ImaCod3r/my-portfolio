@@ -14,7 +14,12 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+// Fora da Vercel o Next não sabe o domínio: sem isto, a imagem Open Graph
+// aponta para localhost. Lida no build.
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+
 export const metadata: Metadata = {
+  metadataBase: siteUrl ? new URL(siteUrl) : undefined,
   title: {
     default: `${site.name} | ${site.role}`,
     template: `%s | ${site.name}`,
